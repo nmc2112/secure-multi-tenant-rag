@@ -10,3 +10,4 @@ __pycache__/
 *.log
 reports/*.json
 !reports/benchmark_summary.json
+.venv312/

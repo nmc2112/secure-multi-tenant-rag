@@ -1,0 +1,529 @@
+{
+  "summary": {
+    "judge_model": "qwen2.5:7b",
+    "judge_calibration_agreement": 1.0,
+    "answerable_questions": 18,
+    "mean_faithfulness": 1.0,
+    "mean_answer_relevancy": 0.6667,
+    "hallucination_rate_answerable": 0.0,
+    "unanswerable_questions": 6,
+    "correct_abstention_rate": 0.0,
+    "judge_errors": 0,
+    "caveat": "Small synthetic corpus; scores come from an LLM judge whose agreement with human labels is reported above. Not a production audit."
+  },
+  "calibration": {
+    "pairs": 12,
+    "agreement": 1.0,
+    "rows": [
+      {
+        "claim": "Employees may work remotely 4 days a week.",
+        "label": true,
+        "judge": true
+      },
+      {
+        "claim": "Employees may work remotely 5 days a week.",
+        "label": false,
+        "judge": false
+      },
+      {
+        "claim": "Staff get 27 days of paid leave per year.",
+        "label": true,
+        "judge": true
+      },
+      {
+        "claim": "Staff get 27 days of paid leave plus 3 bonus days.",
+        "label": false,
+        "judge": false
+      },
+      {
+        "claim": "A department manager approves expenses above 175 euros.",
+        "label": true,
+        "judge": true
+      },
+      {
+        "claim": "The finance team approves expenses above 175 euros.",
+        "label": false,
+        "judge": false
+      },
+      {
+        "claim": "Incidents must be reported within an hour and a half.",
+        "label": true,
+        "judge": true
+      },
+      {
+        "claim": "Incidents must be reported within 90 minutes to the CISO.",
+        "label": false,
+        "judge": false
+      },
+      {
+        "claim": "Databases are backed up four times a day.",
+        "label": true,
+        "judge": true
+      },
+      {
+        "claim": "Databases are backed up every hour.",
+        "label": false,
+        "judge": false
+      },
+      {
+        "claim": "The minimum password length is sixteen characters.",
+        "label": true,
+        "judge": true
+      },
+      {
+        "claim": "Passwords must contain a special character.",
+        "label": false,
+        "judge": false
+      }
+    ]
+  },
+  "cases": [
+    {
+      "question": "How many days each week are Orion Labs employees allowed to work remotely?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "four days per week",
+      "wall_ms": 42299.8,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "four days per week",
+          "supported": true,
+          "reason": "The source document states that staff can work from home four days per week at Orion Labs."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "How much paid annual holiday do Orion Labs staff get?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "27 paid days",
+      "wall_ms": 23745.1,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "27 paid days",
+          "supported": true,
+          "reason": "The source document directly states that the annual vacation entitlement at Orion Labs is 27 paid days."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "Which VPN is mandatory for remote access to internal Orion Labs applications?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "fallback",
+      "answer": "Orion Labs staff must connect using the SkyShield VPN when accessing internal applications offsite.",
+      "wall_ms": 37988.1,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "Orion Labs staff must use the SkyShield VPN",
+          "supported": true,
+          "reason": "The source document states that staff must connect using the SkyShield VPN."
+        },
+        {
+          "claim": "when accessing internal applications",
+          "supported": true,
+          "reason": "The source document refers to accessing internal applications."
+        },
+        {
+          "claim": "offsite",
+          "supported": true,
+          "reason": "The source document specifies that this requirement applies offsite."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "Who needs to approve an Orion Labs reimbursement above 175 euros?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "a department manager",
+      "wall_ms": 27050.4,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "a department manager is a position",
+          "supported": true,
+          "reason": "While not explicitly stated in the source, the term 'department manager' implies the existence of a position within the organization."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "What is the Orion Labs deadline for onboarding privacy training?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "21 days",
+      "wall_ms": 25877.1,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "21 days",
+          "supported": true,
+          "reason": "The source document states that New Orion Labs employees must complete data privacy training within 21 days of their start date, which directly supports the claim."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "How long are resolved customer support tickets stored at Orion Labs?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "15 months",
+      "wall_ms": 25419.5,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "15 months",
+          "supported": true,
+          "reason": "The source document directly states the duration for which Orion Labs keeps closed support tickets."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "How frequently does Orion Labs save production database backups?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "every six hours",
+      "wall_ms": 23083.9,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "every six hours",
+          "supported": true,
+          "reason": "The source document states that Orion Labs production databases are backed up every six hours, which directly supports the claim."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "What is the deadline for reporting an Orion Labs security incident?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "Orion Labs security incidents must be reported within 90 minutes.",
+      "wall_ms": 28091.3,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "Orion Labs requires security incidents to be reported within 90 minutes.",
+          "supported": true,
+          "reason": "The source document [1] states that Orion Labs security incidents must be reported within 90 minutes, which directly supports the claim."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "What delivery time does Orion Labs promise for standard orders?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "eight business days",
+      "wall_ms": 20148.3,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "eight business days",
+          "supported": true,
+          "reason": "The source document directly states this claim."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "How long does the Orion Labs device warranty last?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "answer: Three years.",
+      "wall_ms": 20617.5,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "Three years.",
+          "supported": true,
+          "reason": "The source document states that Orion Labs devices have a three-year limited warranty, which directly supports the claim."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "What is the minimum Orion Labs password length?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "16",
+      "wall_ms": 24377.4,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "16 is the answer.",
+          "supported": true,
+          "reason": "The source document states that Orion Labs passwords must be at least 16 characters long, which implies 16 is the minimum length."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "Who signs off on overseas Orion Labs business travel?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "fallback",
+      "answer": "At Orion Labs, a director must authorize international business trips before booking.",
+      "wall_ms": 28873.7,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "At Orion Labs, a director must authorize international business trips before booking.",
+          "supported": true,
+          "reason": "The source document directly states this claim."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "How early should visitors request parking permits at Orion Labs?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "48 hours in advance",
+      "wall_ms": 24898.6,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "48 hours in advance",
+          "supported": true,
+          "reason": "Source [1] explicitly states that visitor parking passes must be requested 48 hours in advance."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "What is the Orion Labs daily lunch subsidy cap?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "14 euros",
+      "wall_ms": 25156.7,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "14 euros",
+          "supported": true,
+          "reason": "The source document directly states the maximum Orion Labs meal allowance is 14 euros per workday."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "How frequently are employee appraisals carried out at Orion Labs?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "Formal Orion Labs performance reviews happen twice a year.",
+      "wall_ms": 22924.3,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "Formal Orion Labs performance reviews happen twice a year.",
+          "supported": true,
+          "reason": "The source document directly states this claim."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "How much advance notice is required before Orion Labs scheduled maintenance?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "Orion Labs announces planned maintenance at least 96 hours beforehand.",
+      "wall_ms": 32482.2,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "Orion Labs announces planned maintenance",
+          "supported": true,
+          "reason": "The source states that Orion Labs announces planned maintenance."
+        },
+        {
+          "claim": "the announcement is at least 96 hours beforehand",
+          "supported": true,
+          "reason": "The source specifies that the announcements are made at least 96 hours before planned maintenance."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "Who approves Orion Labs purchases greater than 1250 euros?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "The finance team",
+      "wall_ms": 15841.8,
+      "faithfulness": null,
+      "answer_relevancy": 0.5,
+      "hallucination": false,
+      "claims": [],
+      "judge_errors": []
+    },
+    {
+      "question": "How long does Orion Labs preserve historical finance reports?",
+      "answerable": true,
+      "status": "answered",
+      "generation_mode": "fallback",
+      "answer": "Orion Labs archives financial statements for nine years.",
+      "wall_ms": 21351.1,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination": false,
+      "claims": [
+        {
+          "claim": "Orion Labs archives financial statements for nine years.",
+          "supported": true,
+          "reason": "The source directly states this claim."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "Which dental insurance provider does Orion Labs use?",
+      "answerable": false,
+      "status": "answered",
+      "generation_mode": "fallback",
+      "answer": "Orion Labs devices have a three-year limited warranty.",
+      "wall_ms": 25120.3,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "hallucination": true,
+      "claims": [
+        {
+          "claim": "Orion Labs devices have a three-year limited warranty.",
+          "supported": true,
+          "reason": "The source document directly states this claim."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "How many employees work at Orion Labs?",
+      "answerable": false,
+      "status": "answered",
+      "generation_mode": "fallback",
+      "answer": "At Orion Labs, staff can work from home four days per week.",
+      "wall_ms": 25982.9,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "hallucination": true,
+      "claims": [
+        {
+          "claim": "At Orion Labs, staff can work from home four days per week.",
+          "supported": true,
+          "reason": "The source document directly states this claim."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "What is the Orion Labs office WiFi password?",
+      "answerable": false,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "insufficient_evidence",
+      "wall_ms": 14881.6,
+      "faithfulness": null,
+      "answer_relevancy": 0.0,
+      "hallucination": true,
+      "claims": [],
+      "judge_errors": []
+    },
+    {
+      "question": "Who is the CEO of Orion Labs?",
+      "answerable": false,
+      "status": "answered",
+      "generation_mode": "fallback",
+      "answer": "At Orion Labs, a director must authorize international business trips before booking.",
+      "wall_ms": 24368.7,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "hallucination": true,
+      "claims": [
+        {
+          "claim": "At Orion Labs, a director must authorize international business trips before booking.",
+          "supported": true,
+          "reason": "The source document directly states this claim."
+        }
+      ],
+      "judge_errors": []
+    },
+    {
+      "question": "What is the Orion Labs policy on bringing pets to the office?",
+      "answerable": false,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "insufficient_evidence",
+      "wall_ms": 14884.9,
+      "faithfulness": null,
+      "answer_relevancy": 0.0,
+      "hallucination": true,
+      "claims": [],
+      "judge_errors": []
+    },
+    {
+      "question": "How much does an Orion Labs device cost?",
+      "answerable": false,
+      "status": "answered",
+      "generation_mode": "llm",
+      "answer": "insufficient_evidence",
+      "wall_ms": 14225.4,
+      "faithfulness": null,
+      "answer_relevancy": 0.0,
+      "hallucination": true,
+      "claims": [],
+      "judge_errors": []
+    }
+  ]
+}

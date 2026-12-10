@@ -62,12 +62,29 @@ Port is bound to loopback to reduce accidental external exposure. **Do not expos
 
 See `reports/benchmark_summary.json` for provenance. These are **local, synthetic, limited-sample observations**, not generalization claims. No adversarial security audit or cloud production deployment was performed. Reranking was enabled in local tests but its independent lift was not benchmarked.
 
+## LLM-as-a-judge evaluation (faithfulness, relevancy, hallucinations)
+
+`evaluate_judge.py` scores the answers of the running API with an LLM judge, RAGAS-style:
+
+- **Faithfulness**: the answer is split into atomic claims; each claim is checked against the cited sources. Score = supported claims / all claims.
+- **Answer relevancy**: does the answer address the question (1-5, normalized to 0-1)?
+- **Hallucination**: an answered response with an unsupported claim, or any answer to one of 6 **unanswerable** questions (the corpus does not contain the answer; the right behaviour is to abstain).
+- **Judge calibration**: before trusting it, the judge is run on 12 hand-labelled (source, claim) pairs, including near misses (5 days vs 4, wrong approver, extra unsupported detail). Its agreement with the human labels is reported with the scores.
+
+```bash
+# API in semantic + LLM mode (see above), Ollama running with a judge model
+ollama pull qwen2.5:7b
+JUDGE_MODEL=qwen2.5:7b python evaluate_judge.py --output reports/judge_eval.json
+```
+
+The judge logic lives in `app/judge.py` and is tested offline with a scripted judge (`tests/test_judge.py`). Use a judge model at least as strong as the generator, and read the calibration agreement before quoting any score.
+
 ## Security and limitations
 
 - Tenant identity comes from hardcoded demonstration bearer tokens, not verified OIDC/JWT.
 - Local tenant-filtered retrieval and basic prompt-injection screening have been checked with simple cases, **not** a security guarantee.
 - Human review is a flag, not a fully implemented review workflow.
-- JSON schema and citation IDs are validated, but factual grounding is not formally verified.
+- JSON schema and citation IDs are validated; factual grounding is measured by an LLM judge (`evaluate_judge.py`), not formally verified.
 - No agent tool execution or function calling. IoT integration is future work.
 - Docker image is a reproducible lightweight **lexical baseline**; local semantic + Ollama requires a separate runtime.
 
